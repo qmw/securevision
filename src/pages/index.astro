@@ -1,0 +1,556 @@
+---
+import Layout from '../layouts/Layout.astro';
+import '../styles/global.css';
+
+const services = [
+  {
+    id: "SRV-01",
+    name: "Monitoring CCTV/IP",
+    desc: "Kamery HD i 4K z podglądem online. Nagrywanie ciągłe, detekcja ruchu, archiwum w chmurze.",
+    icon: "📷",
+  },
+  {
+    id: "SRV-02",
+    name: "Systemy Alarmowe",
+    desc: "Czujniki ruchu PIR, szyby, kontaktrony. Sygnalizacja akustyczna i powiadomienia SMS/push.",
+    icon: "🔔",
+  },
+  {
+    id: "SRV-03",
+    name: "Kontrola Dostępu",
+    desc: "Karty zbliżeniowe, kody PIN, biometria palca. Pełna historia wejść i wyjść.",
+    icon: "🔑",
+  },
+  {
+    id: "SRV-04",
+    name: "Wideodomofony",
+    desc: "Wideo HD, dwukierunkowy dźwięk, obsługa przez aplikację mobilną z każdego miejsca.",
+    icon: "📱",
+  },
+  {
+    id: "SRV-05",
+    name: "Monitoring SMART",
+    desc: "Zdalne centrum dowodzenia 24/7. Reakcja interwencyjna w 4 minuty od wykrycia zagrożenia.",
+    icon: "🛡️",
+  },
+];
+
+const stats = [
+  { value: "847", label: "wykonanych instalacji", unit: "" },
+  { value: "4", label: "średni czas reakcji", unit: "min" },
+  { value: "15", label: "lat doświadczenia", unit: "" },
+  { value: "99.2%", label: "zadowolonych klientów", unit: "" },
+];
+
+const steps = [
+  { num: "01", title: "Audyt", desc: "Bezpłatna wizja lokalna i analiza zagrożeń obiektu." },
+  { num: "02", title: "Projekt", desc: "Dobór urządzeń i projekt instalacji dopasowany do potrzeb." },
+  { num: "03", title: "Montaż", desc: "Profesjonalny montaż przez certyfikowanych instalatorów." },
+  { num: "04", title: "Monitoring", desc: "Aktywacja centrum monitoringu i przejęcie ochrony 24/7." },
+];
+
+const projects = [
+  {
+    type: "OBJ-RES",
+    title: "Dom jednorodzinny",
+    location: "Warszawa",
+    desc: "16 kamer CCTV + alarm",
+    detail: "System Full HD z detekcją AI, alarm z GSM, backup zasilania.",
+    img: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80",
+  },
+  {
+    type: "OBJ-COM",
+    title: "Centrum handlowe",
+    location: "Kraków",
+    desc: "64 kamery IP + kontrola dostępu",
+    detail: "Megapikselowe kamery IP, serwer NVR 64-kanałowy, system kart dostępu.",
+    img: "https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?w=600&q=80",
+  },
+  {
+    type: "OBJ-RES",
+    title: "Osiedle mieszkaniowe",
+    location: "Wrocław",
+    desc: "Monitoring 200 jednostek",
+    detail: "Zintegrowany system CCTV, domofony wideo, kontrola bram wjazdowych.",
+    img: "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=600&q=80",
+  },
+];
+
+const opinions = [
+  {
+    text: "Instalacja przebiegła sprawnie i profesjonalnie. Teraz mogę monitorować dom z telefonu z każdego miejsca na świecie. Polecam!",
+    author: "Marek Kowalski",
+    role: "Właściciel domu, Warszawa",
+    rating: "★★★★★",
+  },
+  {
+    text: "SecureVision zainstalowało nam system dla całego centrum. Czas reakcji jest imponujący, a obsługa techniczna dostępna 24/7.",
+    author: "Anna Nowak",
+    role: "Manager obiektu, Kraków",
+    rating: "★★★★★",
+  },
+  {
+    text: "Profesjonalne doradztwo, uczciwa wycena i solidny montaż. System działa bez zarzutów od ponad 2 lat.",
+    author: "Piotr Wiśniewski",
+    role: "Zarządca osiedla, Wrocław",
+    rating: "★★★★★",
+  },
+];
+---
+
+<Layout>
+  <!-- NAV -->
+  <nav id="nav" style="position:fixed;left:0;right:0;z-index:50;transition:background 0.3s,border 0.3s;">
+    <div style="max-width:1400px;margin:0 auto;padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between;height:3.5rem;">
+      <!-- Logo -->
+      <a href="#" style="display:flex;align-items:center;gap:0.75rem;text-decoration:none;" class="hud-corner" aria-label="SecureVision">
+        <div style="padding:0.35rem 0.6rem;border:1px solid rgba(34,211,238,0.4);position:relative;">
+          <span style="font-family:'Chakra Petch',sans-serif;font-size:1.1rem;font-weight:700;color:#e8eef0;letter-spacing:0.08em;">SECURE<span style="color:#22d3ee;">VISION</span></span>
+        </div>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:#22c55e;letter-spacing:0.12em;">SV-24</span>
+      </a>
+
+      <!-- Desktop links -->
+      <div style="display:none;" class="md-nav-links" id="desktop-nav">
+        <div style="display:flex;gap:2rem;align-items:center;">
+          {["#uslugi","#dlaczego","#jak-dzialamy","#realizacje","#kontakt"].map((href, i) => (
+            <a href={href} style="font-family:'Chakra Petch',sans-serif;font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;color:#8a99a0;text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#22d3ee'" onmouseout="this.style.color='#8a99a0'">
+              {["Usługi","Dlaczego My","Jak Działamy","Realizacje","Kontakt"][i]}
+            </a>
+          ))}
+          <a href="#kontakt" class="hud-btn" style="font-size:0.7rem;padding:0.5rem 1.2rem;">Audyt</a>
+        </div>
+      </div>
+
+      <!-- Burger -->
+      <button id="burger" aria-label="Menu" style="display:flex;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:0.5rem;">
+        <span style="width:24px;height:2px;background:#22d3ee;display:block;"></span>
+        <span style="width:24px;height:2px;background:#22d3ee;display:block;"></span>
+        <span style="width:16px;height:2px;background:#22d3ee;display:block;"></span>
+      </button>
+    </div>
+
+    <!-- Mobile menu -->
+    <div id="mobile-menu" class="hidden" style="background:rgba(10,14,15,0.98);border-top:1px solid rgba(34,211,238,0.15);padding:1rem 1.5rem;">
+      <div style="display:flex;flex-direction:column;gap:1rem;">
+        {["#uslugi","#dlaczego","#jak-dzialamy","#realizacje","#kontakt"].map((href, i) => (
+          <a href={href} style="font-family:'Chakra Petch',sans-serif;font-size:0.8rem;letter-spacing:0.1em;text-transform:uppercase;color:#8a99a0;text-decoration:none;">
+            {["Usługi","Dlaczego My","Jak Działamy","Realizacje","Kontakt"][i]}
+          </a>
+        ))}
+        <a href="#kontakt" class="hud-btn" style="text-align:center;font-size:0.75rem;">Bezpłatny Audyt</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero" style="min-height:100vh;display:flex;align-items:center;padding-top:8rem;padding-bottom:4rem;overflow:hidden;position:relative;">
+    <!-- Background decorations -->
+    <div style="position:absolute;inset:0;pointer-events:none;overflow:hidden;">
+      <!-- Large bracket top-left -->
+      <div style="position:absolute;top:6rem;left:2rem;width:80px;height:80px;border-top:2px solid rgba(34,211,238,0.3);border-left:2px solid rgba(34,211,238,0.3);"></div>
+      <!-- Large bracket bottom-right -->
+      <div style="position:absolute;bottom:4rem;right:2rem;width:80px;height:80px;border-bottom:2px solid rgba(34,211,238,0.3);border-right:2px solid rgba(34,211,238,0.3);"></div>
+      <!-- Vertical accent line -->
+      <div style="position:absolute;top:0;left:50%;width:1px;height:100%;background:linear-gradient(to bottom,transparent,rgba(34,211,238,0.06),transparent);"></div>
+      <!-- Horizontal accent line -->
+      <div style="position:absolute;top:60%;left:0;right:0;height:1px;background:linear-gradient(to right,transparent,rgba(34,211,238,0.06),transparent);"></div>
+    </div>
+
+    <div style="max-width:1400px;margin:0 auto;padding:0 1.5rem;width:100%;display:grid;grid-template-columns:1fr;gap:3rem;align-items:center;" class="hero-grid">
+      <!-- Text left column -->
+      <div style="max-width:780px;" class="reveal">
+        <!-- Status badges -->
+        <div style="display:flex;gap:0.75rem;margin-bottom:2rem;flex-wrap:wrap;">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:0.7rem;letter-spacing:0.1em;color:#22c55e;border:1px solid rgba(34,197,94,0.3);padding:0.25rem 0.6rem;display:flex;align-items:center;gap:0.3rem;">
+            <span style="font-size:0.5rem;">●</span> LIVE
+          </span>
+          <span class="blink" style="font-family:'JetBrains Mono',monospace;font-size:0.7rem;letter-spacing:0.1em;color:#ef4444;border:1px solid rgba(239,68,68,0.3);padding:0.25rem 0.6rem;display:flex;align-items:center;gap:0.3rem;">
+            <span style="font-size:0.5rem;">●</span> REC
+          </span>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:0.7rem;letter-spacing:0.1em;color:#8a99a0;border:1px solid rgba(138,153,160,0.3);padding:0.25rem 0.6rem;">
+            24/7 MONITORING
+          </span>
+        </div>
+
+        <!-- Giant headline -->
+        <h1 style="font-family:'Chakra Petch',sans-serif;font-size:clamp(3rem,8vw,7rem);font-weight:700;line-height:0.95;letter-spacing:-0.02em;color:#e8eef0;margin-bottom:1.5rem;">
+          TWÓJ OBIEKT<br/>
+          POD OCHRONĄ<br/>
+          <span style="color:#22d3ee;">24/7</span>
+        </h1>
+
+        <!-- Sub text -->
+        <p style="font-family:'IBM Plex Sans',sans-serif;font-size:1.1rem;color:#8a99a0;max-width:480px;margin-bottom:0.75rem;font-weight:300;line-height:1.6;">
+          Chronimy domy i firmy od 2009 roku. Kamery CCTV, systemy alarmowe, kontrola dostępu — profesjonalny montaż i monitoring.
+        </p>
+
+        <!-- Stat highlight -->
+        <div style="display:flex;align-items:baseline;gap:0.5rem;margin-bottom:2.5rem;border-left:2px solid #22d3ee;padding-left:1rem;">
+          <span style="font-family:'Chakra Petch',sans-serif;font-size:2.5rem;font-weight:700;color:#22d3ee;">98.7%</span>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:0.8rem;color:#8a99a0;letter-spacing:0.06em;">skuteczność wykrycia</span>
+        </div>
+
+        <!-- CTA -->
+        <div style="display:flex;gap:1rem;flex-wrap:wrap;align-items:center;">
+          <a href="#kontakt" class="hud-btn">Bezpłatny audyt</a>
+          <a href="#uslugi" style="font-family:'JetBrains Mono',monospace;font-size:0.75rem;color:#8a99a0;text-decoration:none;letter-spacing:0.08em;display:flex;align-items:center;gap:0.4rem;" onmouseover="this.style.color='#22d3ee'" onmouseout="this.style.color='#8a99a0'">
+            → Poznaj nasze usługi
+          </a>
+        </div>
+      </div>
+
+      <!-- Right column — stats panel -->
+      <div style="display:none;flex-direction:column;gap:1.5rem;" id="hero-right" class="reveal">
+        <div class="hud-card" style="background:#0f1416;border:1px solid rgba(34,211,238,0.1);padding:1.5rem;">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:0.6rem;color:#22d3ee;letter-spacing:0.12em;margin-bottom:1rem;border-bottom:1px solid rgba(34,211,238,0.1);padding-bottom:0.5rem;">
+            // SYSTEM STATUS
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+            <div style="padding:0.75rem;border:1px solid rgba(34,211,238,0.08);background:rgba(34,211,238,0.03);">
+              <div style="font-family:'Chakra Petch',sans-serif;font-size:1.8rem;font-weight:700;color:#22c55e;">847</div>
+              <div style="font-family:'JetBrains Mono',monospace;font-size:0.6rem;color:#8a99a0;letter-spacing:0.08em;margin-top:0.25rem;">INSTALACJE</div>
+            </div>
+            <div style="padding:0.75rem;border:1px solid rgba(34,211,238,0.08);background:rgba(34,211,238,0.03);">
+              <div style="font-family:'Chakra Petch',sans-serif;font-size:1.8rem;font-weight:700;color:#22d3ee;">4<span style="font-size:1rem;">min</span></div>
+              <div style="font-family:'JetBrains Mono',monospace;font-size:0.6rem;color:#8a99a0;letter-spacing:0.08em;margin-top:0.25rem;">CZAS REAKCJI</div>
+            </div>
+            <div style="padding:0.75rem;border:1px solid rgba(34,211,238,0.08);background:rgba(34,211,238,0.03);">
+              <div style="font-family:'Chakra Petch',sans-serif;font-size:1.8rem;font-weight:700;color:#22d3ee;">15<span style="font-size:1rem;">lat</span></div>
+              <div style="font-family:'JetBrains Mono',monospace;font-size:0.6rem;color:#8a99a0;letter-spacing:0.08em;margin-top:0.25rem;">DOŚWIADCZENIA</div>
+            </div>
+            <div style="padding:0.75rem;border:1px solid rgba(34,211,238,0.08);background:rgba(34,211,238,0.03);">
+              <div style="font-family:'Chakra Petch',sans-serif;font-size:1.8rem;font-weight:700;color:#22c55e;">99.2%</div>
+              <div style="font-family:'JetBrains Mono',monospace;font-size:0.6rem;color:#8a99a0;letter-spacing:0.08em;margin-top:0.25rem;">ZADOWOLONYCH</div>
+            </div>
+          </div>
+        </div>
+        <!-- Active zones indicator -->
+        <div style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:#8a99a0;letter-spacing:0.08em;display:flex;gap:1.5rem;">
+          <span style="color:#22c55e;">● AKTYWNYCH STREF: 847</span>
+          <span style="color:#22d3ee;">● ONLINE: 100%</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- USŁUGI -->
+  <section id="uslugi" style="padding:6rem 0;background:#0f1416;border-top:1px solid #1e2a2e;">
+    <div style="max-width:1400px;margin:0 auto;padding:0 1.5rem;">
+      <div class="reveal" style="margin-bottom:3.5rem;">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:#22d3ee;letter-spacing:0.12em;margin-bottom:0.5rem;">// NASZE USŁUGI</div>
+        <h2 style="font-family:'Chakra Petch',sans-serif;font-size:clamp(2rem,4vw,3.5rem);font-weight:700;color:#e8eef0;letter-spacing:-0.01em;">KOMPLEKSOWA OCHRONA</h2>
+        <p style="font-family:'IBM Plex Sans',sans-serif;color:#8a99a0;max-width:480px;margin-top:0.75rem;font-weight:300;">Dobieramy rozwiązania do rodzaju i wielkości obiektu. Każda instalacja jest projektowana indywidualnie.</p>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:0;">
+        {services.map((srv, i) => (
+          <div class="hud-card reveal" style={`background:#0a0e0f;border:1px solid #1e2a2e;border-left:2px solid #22d3ee;padding:2rem 1.5rem;transition:background 0.2s;position:relative;${i>0?'margin-left:-1px':''}`} onmouseover="this.style.background='#111618'" onmouseout="this.style.background='#0a0e0f'">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:0.6rem;color:#22d3ee;letter-spacing:0.12em;margin-bottom:1rem;">{srv.id}</div>
+            <div style="font-size:1.5rem;margin-bottom:0.75rem;" aria-hidden="true">{srv.icon}</div>
+            <h3 style="font-family:'Chakra Petch',sans-serif;font-size:1rem;font-weight:600;color:#e8eef0;letter-spacing:0.04em;margin-bottom:0.5rem;">{srv.name}</h3>
+            <p style="font-family:'IBM Plex Sans',sans-serif;font-size:0.875rem;color:#8a99a0;line-height:1.6;font-weight:300;">{srv.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- DLACZEGO MY -->
+  <section id="dlaczego" style="padding:6rem 0;background:#0a0e0f;">
+    <div style="max-width:1400px;margin:0 auto;padding:0 1.5rem;">
+      <div class="reveal" style="margin-bottom:4rem;">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:#22d3ee;letter-spacing:0.12em;margin-bottom:0.5rem;">// DANE OPERACYJNE</div>
+        <h2 style="font-family:'Chakra Petch',sans-serif;font-size:clamp(2rem,4vw,3.5rem);font-weight:700;color:#e8eef0;letter-spacing:-0.01em;">DLACZEGO MY?</h2>
+      </div>
+
+      <!-- Huge stats -->
+      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:#1e2a2e;margin-bottom:4rem;" class="stats-grid">
+        {stats.map((stat) => (
+          <div class="reveal" style="background:#0a0e0f;padding:3rem 2rem;position:relative;">
+            <div style="font-family:'Chakra Petch',sans-serif;font-size:clamp(3rem,6vw,5.5rem);font-weight:700;color:#22d3ee;line-height:1;margin-bottom:0.5rem;">
+              {stat.value}{stat.unit && <span style="font-size:0.4em;color:#8a99a0;">{stat.unit}</span>}
+            </div>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:0.75rem;color:#8a99a0;letter-spacing:0.08em;text-transform:uppercase;">{stat.label}</div>
+            <!-- Corner accent -->
+            <div style="position:absolute;bottom:1rem;right:1rem;width:20px;height:20px;border-bottom:1px solid rgba(34,211,238,0.2);border-right:1px solid rgba(34,211,238,0.2);"></div>
+          </div>
+        ))}
+      </div>
+
+      <!-- Advantages list -->
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1rem;" class="reveal">
+        {[
+          "Certyfikowani instalatorzy z ponad 15-letnim doświadczeniem",
+          "Własne centrum monitoringu czynne 24 godziny na dobę, 7 dni w tygodniu",
+          "Gwarancja na sprzęt i instalację — 3 lata bez dodatkowych kosztów",
+          "Bezpłatny audyt bezpieczeństwa obiektu przed wyceną",
+          "Interwencja grupy patrolowej w średnim czasie 4 minut",
+          "Integracja z istniejącymi systemami i urządzeniami smart home",
+        ].map((item) => (
+          <div style="display:flex;gap:0.75rem;align-items:flex-start;padding:1rem;border:1px solid #1e2a2e;">
+            <span style="color:#22c55e;font-size:0.8rem;margin-top:0.15rem;flex-shrink:0;">✓</span>
+            <span style="font-family:'IBM Plex Sans',sans-serif;font-size:0.875rem;color:#8a99a0;font-weight:300;">{item}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- JAK DZIAŁAMY -->
+  <section id="jak-dzialamy" style="padding:6rem 0;background:#0f1416;border-top:1px solid #1e2a2e;overflow:hidden;">
+    <div style="max-width:1400px;margin:0 auto;padding:0 1.5rem;">
+      <div class="reveal" style="margin-bottom:4rem;">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:#22d3ee;letter-spacing:0.12em;margin-bottom:0.5rem;">// PROCEDURA</div>
+        <h2 style="font-family:'Chakra Petch',sans-serif;font-size:clamp(2rem,4vw,3.5rem);font-weight:700;color:#e8eef0;letter-spacing:-0.01em;">JAK DZIAŁAMY?</h2>
+      </div>
+
+      <!-- Steps — asymmetric staggered layout -->
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:0;position:relative;">
+        <!-- Dashed connecting line -->
+        <div style="position:absolute;top:2.5rem;left:3rem;right:3rem;height:1px;border-top:1px dashed rgba(34,211,238,0.25);pointer-events:none;display:none;" id="step-line"></div>
+
+        {steps.map((step, i) => (
+          <div class="reveal" style={`padding:2rem 1.5rem;position:relative;${i%2===1?'margin-top:3rem':''}`}>
+            <!-- Number -->
+            <div style="font-family:'JetBrains Mono',monospace;font-size:3rem;font-weight:500;color:rgba(34,211,238,0.15);line-height:1;margin-bottom:0.75rem;">{step.num}</div>
+            <!-- Connector dot -->
+            <div style="position:absolute;top:2.5rem;left:0;width:8px;height:8px;background:#22d3ee;border-radius:50%;"></div>
+            <div style="border-left:1px solid rgba(34,211,238,0.3);padding-left:1.5rem;">
+              <h3 style="font-family:'Chakra Petch',sans-serif;font-size:1.1rem;font-weight:600;color:#e8eef0;letter-spacing:0.06em;margin-bottom:0.5rem;text-transform:uppercase;">{step.title}</h3>
+              <p style="font-family:'IBM Plex Sans',sans-serif;font-size:0.875rem;color:#8a99a0;line-height:1.6;font-weight:300;">{step.desc}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- REALIZACJE -->
+  <section id="realizacje" style="padding:6rem 0;background:#0a0e0f;border-top:1px solid #1e2a2e;">
+    <div style="max-width:1400px;margin:0 auto;padding:0 1.5rem;">
+      <div class="reveal" style="margin-bottom:3.5rem;">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:#22d3ee;letter-spacing:0.12em;margin-bottom:0.5rem;">// PRZYPADKI</div>
+        <h2 style="font-family:'Chakra Petch',sans-serif;font-size:clamp(2rem,4vw,3.5rem);font-weight:700;color:#e8eef0;letter-spacing:-0.01em;">NASZE REALIZACJE</h2>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1.5rem;">
+        {projects.map((proj) => (
+          <div class="hud-card reveal" style="position:relative;overflow:hidden;background:#0f1416;border:1px solid #1e2a2e;">
+            <!-- Image with overlay -->
+            <div style="position:relative;height:200px;overflow:hidden;">
+              <img src={proj.img} alt={proj.title} loading="lazy" style="width:100%;height:100%;object-fit:cover;opacity:0.25;filter:grayscale(80%);" />
+              <div style="position:absolute;inset:0;background:linear-gradient(to bottom,rgba(10,14,15,0.3),rgba(10,14,15,0.8));"></div>
+              <!-- Object type badge -->
+              <div style="position:absolute;top:0.75rem;left:0.75rem;font-family:'JetBrains Mono',monospace;font-size:0.6rem;color:#22d3ee;letter-spacing:0.12em;background:rgba(10,14,15,0.8);padding:0.2rem 0.5rem;border:1px solid rgba(34,211,238,0.3);">{proj.type}</div>
+              <!-- Corner brackets -->
+              <div style="position:absolute;top:0.5rem;right:0.5rem;width:12px;height:12px;border-top:1px solid rgba(34,211,238,0.5);border-right:1px solid rgba(34,211,238,0.5);"></div>
+              <div style="position:absolute;bottom:0.5rem;left:0.5rem;width:12px;height:12px;border-bottom:1px solid rgba(34,211,238,0.5);border-left:1px solid rgba(34,211,238,0.5);"></div>
+              <!-- Title over image -->
+              <div style="position:absolute;bottom:0.75rem;left:1rem;">
+                <div style="font-family:'Chakra Petch',sans-serif;font-size:1rem;font-weight:600;color:#e8eef0;">{proj.title}</div>
+                <div style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:#8a99a0;letter-spacing:0.08em;">{proj.location}</div>
+              </div>
+            </div>
+            <!-- Content -->
+            <div style="padding:1.25rem 1.5rem;">
+              <div style="font-family:'Chakra Petch',sans-serif;font-size:0.9rem;color:#22d3ee;font-weight:600;margin-bottom:0.5rem;">{proj.desc}</div>
+              <p style="font-family:'IBM Plex Sans',sans-serif;font-size:0.8rem;color:#8a99a0;line-height:1.6;font-weight:300;">{proj.detail}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- OPINIE -->
+  <section id="opinie" style="padding:6rem 0;background:#0f1416;border-top:1px solid #1e2a2e;overflow:hidden;">
+    <div style="max-width:1400px;margin:0 auto;padding:0 1.5rem;">
+      <div class="reveal" style="margin-bottom:3.5rem;">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:#22d3ee;letter-spacing:0.12em;margin-bottom:0.5rem;">// FEEDBACK KLIENTÓW</div>
+        <h2 style="font-family:'Chakra Petch',sans-serif;font-size:clamp(2rem,4vw,3.5rem);font-weight:700;color:#e8eef0;letter-spacing:-0.01em;">CO MÓWIĄ KLIENCI?</h2>
+      </div>
+
+      <!-- Staggered diagonal layout -->
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:2rem;">
+        {opinions.map((op, i) => (
+          <div class={`hud-card reveal`} style={`background:#0a0e0f;border:1px solid #1e2a2e;padding:2rem;position:relative;${i===1?'margin-top:2.5rem':''}`}>
+            <div style="font-size:1.2rem;color:#22d3ee;margin-bottom:1rem;letter-spacing:0.2em;">{op.rating}</div>
+            <blockquote style="font-family:'IBM Plex Sans',sans-serif;font-size:0.9rem;color:#e8eef0;line-height:1.7;margin:0 0 1.5rem;font-weight:300;font-style:italic;">&ldquo;{op.text}&rdquo;</blockquote>
+            <div style="border-top:1px solid #1e2a2e;padding-top:1rem;">
+              <div style="font-family:'Chakra Petch',sans-serif;font-size:0.85rem;font-weight:600;color:#e8eef0;">{op.author}</div>
+              <div style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:#8a99a0;letter-spacing:0.06em;margin-top:0.2rem;">{op.role}</div>
+            </div>
+            <!-- Quote mark decoration -->
+            <div style="position:absolute;top:1rem;right:1.5rem;font-size:3rem;color:rgba(34,211,238,0.07);font-family:'Chakra Petch',sans-serif;line-height:1;">&rdquo;</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- KONTAKT / AUDYT FORM -->
+  <section id="kontakt" style="padding:6rem 0;background:#0a0e0f;border-top:1px solid #1e2a2e;">
+    <div style="max-width:1400px;margin:0 auto;padding:0 1.5rem;">
+      <div class="reveal" style="margin-bottom:3.5rem;">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:#22d3ee;letter-spacing:0.12em;margin-bottom:0.5rem;">// INICJUJ KONTAKT</div>
+        <h2 style="font-family:'Chakra Petch',sans-serif;font-size:clamp(2rem,4vw,3.5rem);font-weight:700;color:#e8eef0;letter-spacing:-0.01em;">UMÓW BEZPŁATNY AUDYT</h2>
+        <p style="font-family:'IBM Plex Sans',sans-serif;color:#8a99a0;max-width:520px;margin-top:0.75rem;font-weight:300;">Wyślij formularz — oddzwonimy w ciągu 2 godzin roboczych i umówimy bezpłatną wizję lokalną.</p>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr;gap:4rem;">
+        <!-- Form + contact info -->
+        <div style="display:grid;grid-template-columns:1fr;gap:3rem;">
+          <!-- Form -->
+          <div class="hud-card reveal" style="background:#0f1416;border:1px solid #1e2a2e;padding:2.5rem;">
+            <form>
+              <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:2rem;margin-bottom:2rem;">
+                <div>
+                  <label style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:#22d3ee;letter-spacing:0.1em;display:block;margin-bottom:0.5rem;text-transform:uppercase;">Imię i nazwisko</label>
+                  <input type="text" name="name" placeholder="Jan Kowalski" class="terminal-input" required />
+                </div>
+                <div>
+                  <label style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:#22d3ee;letter-spacing:0.1em;display:block;margin-bottom:0.5rem;text-transform:uppercase;">Telefon</label>
+                  <input type="tel" name="phone" placeholder="+48 ___ ___ ___" class="terminal-input" />
+                </div>
+                <div>
+                  <label style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:#22d3ee;letter-spacing:0.1em;display:block;margin-bottom:0.5rem;text-transform:uppercase;">E-mail</label>
+                  <input type="email" name="email" placeholder="jan@firma.pl" class="terminal-input" required />
+                </div>
+                <div>
+                  <label style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:#22d3ee;letter-spacing:0.1em;display:block;margin-bottom:0.5rem;text-transform:uppercase;">Rodzaj obiektu</label>
+                  <select name="type" class="terminal-input" style="cursor:pointer;">
+                    <option value="" style="background:#0f1416;">-- Wybierz --</option>
+                    <option value="dom" style="background:#0f1416;">Dom jednorodzinny</option>
+                    <option value="mieszkanie" style="background:#0f1416;">Mieszkanie</option>
+                    <option value="biuro" style="background:#0f1416;">Biuro / firma</option>
+                    <option value="magazyn" style="background:#0f1416;">Magazyn / hala</option>
+                    <option value="inne" style="background:#0f1416;">Inne</option>
+                  </select>
+                </div>
+              </div>
+              <div style="margin-bottom:2rem;">
+                <label style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:#22d3ee;letter-spacing:0.1em;display:block;margin-bottom:0.5rem;text-transform:uppercase;">Wiadomość</label>
+                <textarea name="message" rows="4" placeholder="Opisz swój obiekt i oczekiwania..." class="terminal-input" style="resize:vertical;height:auto;"></textarea>
+              </div>
+              <button type="submit" class="hud-btn">→ Wyślij zapytanie</button>
+            </form>
+          </div>
+
+          <!-- Contact info + map -->
+          <div style="display:grid;grid-template-columns:1fr;gap:2rem;" class="reveal">
+            <div class="hud-card" style="background:#0f1416;border:1px solid #1e2a2e;padding:2rem;">
+              <div style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:#22d3ee;letter-spacing:0.1em;margin-bottom:1.5rem;border-bottom:1px solid #1e2a2e;padding-bottom:0.75rem;">// DANE KONTAKTOWE</div>
+              <div style="display:flex;flex-direction:column;gap:1rem;">
+                <div>
+                  <div style="font-family:'JetBrains Mono',monospace;font-size:0.6rem;color:#8a99a0;letter-spacing:0.08em;margin-bottom:0.25rem;">ADRES</div>
+                  <div style="font-family:'IBM Plex Sans',sans-serif;font-size:0.9rem;color:#e8eef0;">SecureVision Sp. z o.o.<br/>ul. Puławska 182<br/>02-670 Warszawa</div>
+                </div>
+                <div>
+                  <div style="font-family:'JetBrains Mono',monospace;font-size:0.6rem;color:#8a99a0;letter-spacing:0.08em;margin-bottom:0.25rem;">TELEFON</div>
+                  <a href="tel:+48225558899" style="font-family:'Chakra Petch',sans-serif;font-size:1rem;color:#22d3ee;text-decoration:none;">+48 22 555 88 99</a>
+                </div>
+                <div>
+                  <div style="font-family:'JetBrains Mono',monospace;font-size:0.6rem;color:#8a99a0;letter-spacing:0.08em;margin-bottom:0.25rem;">E-MAIL</div>
+                  <a href="mailto:biuro@securevision.pl" style="font-family:'IBM Plex Sans',sans-serif;font-size:0.9rem;color:#22d3ee;text-decoration:none;">biuro@securevision.pl</a>
+                </div>
+                <div>
+                  <div style="font-family:'JetBrains Mono',monospace;font-size:0.6rem;color:#8a99a0;letter-spacing:0.08em;margin-bottom:0.25rem;">GODZINY MONITORINGU</div>
+                  <div style="font-family:'IBM Plex Sans',sans-serif;font-size:0.9rem;color:#e8eef0;display:flex;align-items:center;gap:0.5rem;"><span style="color:#22c55e;font-size:0.6rem;">●</span> 24/7 — 365 dni w roku</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Map -->
+            <div style="border:1px solid #1e2a2e;overflow:hidden;filter:grayscale(80%) invert(90%) hue-rotate(180deg);">
+              <iframe
+                src="https://www.openstreetmap.org/export/embed.html?bbox=21.0%2C52.2%2C21.1%2C52.3&layer=mapnik"
+                width="100%"
+                height="300"
+                style="border:0;display:block;"
+                loading="lazy"
+                title="Lokalizacja SecureVision"
+              ></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer style="background:#0d1012;border-top:1px solid #1e2a2e;padding:3rem 0 2rem;">
+    <div style="max-width:1400px;margin:0 auto;padding:0 1.5rem;">
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:2.5rem;margin-bottom:3rem;">
+        <!-- Brand -->
+        <div style="grid-column:span 1;">
+          <div style="font-family:'Chakra Petch',sans-serif;font-size:1.1rem;font-weight:700;color:#e8eef0;letter-spacing:0.08em;margin-bottom:0.5rem;">SECURE<span style="color:#22d3ee;">VISION</span></div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:#8a99a0;letter-spacing:0.08em;margin-bottom:1rem;">Systemy bezpieczeństwa od 2009</div>
+          <div style="display:flex;align-items:center;gap:0.4rem;">
+            <span style="color:#22c55e;font-size:0.5rem;">●</span>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:0.6rem;color:#22c55e;letter-spacing:0.08em;">MONITORING AKTYWNY 24/7</span>
+          </div>
+        </div>
+        <!-- Links -->
+        <div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:#22d3ee;letter-spacing:0.1em;margin-bottom:1rem;text-transform:uppercase;">Usługi</div>
+          <div style="display:flex;flex-direction:column;gap:0.5rem;">
+            {["Monitoring CCTV/IP","Systemy alarmowe","Kontrola dostępu","Wideodomofony","Monitoring SMART"].map((item) => (
+              <a href="#uslugi" style="font-family:'IBM Plex Sans',sans-serif;font-size:0.8rem;color:#8a99a0;text-decoration:none;" onmouseover="this.style.color='#22d3ee'" onmouseout="this.style.color='#8a99a0'">{item}</a>
+            ))}
+          </div>
+        </div>
+        <div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:#22d3ee;letter-spacing:0.1em;margin-bottom:1rem;text-transform:uppercase;">Firma</div>
+          <div style="display:flex;flex-direction:column;gap:0.5rem;">
+            {["O nas","Realizacje","Opinie","Kontakt"].map((item, i) => (
+              <a href={["#dlaczego","#realizacje","#opinie","#kontakt"][i]} style="font-family:'IBM Plex Sans',sans-serif;font-size:0.8rem;color:#8a99a0;text-decoration:none;" onmouseover="this.style.color='#22d3ee'" onmouseout="this.style.color='#8a99a0'">{item}</a>
+            ))}
+          </div>
+        </div>
+        <div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:#22d3ee;letter-spacing:0.1em;margin-bottom:1rem;text-transform:uppercase;">Kontakt</div>
+          <div style="font-family:'IBM Plex Sans',sans-serif;font-size:0.8rem;color:#8a99a0;line-height:1.8;">
+            <div>ul. Puławska 182</div>
+            <div>02-670 Warszawa</div>
+            <div style="margin-top:0.5rem;"><a href="tel:+48225558899" style="color:#22d3ee;text-decoration:none;">+48 22 555 88 99</a></div>
+            <div><a href="mailto:biuro@securevision.pl" style="color:#22d3ee;text-decoration:none;font-size:0.75rem;">biuro@securevision.pl</a></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom bar -->
+      <div style="border-top:1px solid #1e2a2e;padding-top:1.5rem;display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-items:center;">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:#4a5568;letter-spacing:0.06em;">
+          © 2024 SecureVision Sp. z o.o. — Wszelkie prawa zastrzeżone
+        </div>
+        <div style="font-family:'IBM Plex Sans',sans-serif;font-size:0.75rem;color:#4a5568;">
+          Przykładowa strona zrobiona przez <a href="https://stronainternetowa.biz" target="_blank" rel="noopener" style="color:#22d3ee;text-decoration:none;" onmouseover="this.style.textDecoration='underline'" onmouseout="this.style.textDecoration='none'">stronainternetowa.biz</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <style is:global>
+    @media (min-width: 768px) {
+      .md-nav-links {
+        display: flex !important;
+      }
+      #burger {
+        display: none !important;
+      }
+      .hero-grid {
+        grid-template-columns: 3fr 2fr !important;
+      }
+      #hero-right {
+        display: flex !important;
+      }
+      .stats-grid {
+        grid-template-columns: repeat(4, 1fr) !important;
+      }
+      #step-line {
+        display: block !important;
+      }
+    }
+  </style>
+</Layout>
